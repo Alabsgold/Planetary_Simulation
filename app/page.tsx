@@ -54,7 +54,7 @@ export default function CosmicGuide() {
   };
 
   return (
-    <div className="w-full h-full bg-[#020205] text-slate-100 font-sans flex flex-col overflow-hidden relative">
+    <div className="w-screen h-screen bg-[#020205] text-slate-100 font-sans flex flex-col overflow-hidden relative">
       {/* Background Atmosphere */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
         <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-blue-900/20 rounded-full blur-[120px]"></div>

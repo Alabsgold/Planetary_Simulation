@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
     ],
   },
   output: 'standalone',
+  transpilePackages: ['motion', '@react-three/drei', '@react-three/fiber', 'three'],
   webpack: (config, {dev}) => {
     if (dev && process.env.DISABLE_HMR === 'true') {
       config.watchOptions = {
