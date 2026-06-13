@@ -12,6 +12,7 @@ import { motion, AnimatePresence } from "motion/react";
 export default function CosmicGuide() {
   const [timeMultiplier, setTimeMultiplier] = useState(0.005);
   const [selectedBody, setSelectedBody] = useState<string | null>(null);
+  const [showGrid, setShowGrid] = useState(true);
   
   // AI Assistant State
   const [isAIOpen, setIsAIOpen] = useState(false);
@@ -137,13 +138,18 @@ export default function CosmicGuide() {
                 timeMultiplier={timeMultiplier} 
                 selectedContext={selectedBody} 
                 onSelectPlanet={setSelectedBody} 
+                showGrid={showGrid}
             />
         </div>
 
         {/* HUD Overlay: Left Navigation Rail */}
         <div className="absolute left-6 top-1/2 -translate-y-1/2 flex flex-col gap-4 pointer-events-auto">
           <div className="glass p-3 rounded-xl flex flex-col gap-6">
-            <button className="p-2 bg-cyan-500/20 text-cyan-400 rounded-lg border border-cyan-500/30">
+            <button 
+                onClick={() => setShowGrid(!showGrid)} 
+                className={`p-2 rounded-lg transition-colors border ${showGrid ? 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30' : 'hover:bg-white/10 text-slate-400 border-transparent'}`}
+                title="Toggle Celestial Grid"
+            >
                <Target className="w-5 h-5" />
             </button>
             <button className="p-2 hover:bg-white/10 text-slate-400 rounded-lg transition-colors">

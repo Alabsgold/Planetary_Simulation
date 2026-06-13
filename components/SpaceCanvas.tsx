@@ -10,9 +10,10 @@ interface SpaceCanvasProps {
   timeMultiplier: number;
   selectedContext: string | null;
   onSelectPlanet: (id: string) => void;
+  showGrid?: boolean;
 }
 
-export default function SpaceScene({ timeMultiplier, selectedContext, onSelectPlanet }: SpaceCanvasProps) {
+export default function SpaceScene({ timeMultiplier, selectedContext, onSelectPlanet, showGrid }: SpaceCanvasProps) {
   const controlsRef = useRef<any>(null);
   const timeRef = useRef(0);
 
@@ -46,6 +47,8 @@ export default function SpaceScene({ timeMultiplier, selectedContext, onSelectPl
       <pointLight position={[0, 0, 0]} intensity={2.5} color="#fffcf5" distance={150} decay={1.5} />
       
       <Stars radius={100} depth={50} count={5000} factor={4} saturation={0} fade speed={1} />
+
+      {showGrid && <CelestialGrid />}
 
       {CELESTIAL_BODIES.map((body) => (
         <CelestialObject
@@ -160,4 +163,50 @@ function PlanetLabel({ body, meshRef, isSelected }: { body: CelestialBody, meshR
             </Billboard>
         </group>
     );
+}
+
+function CelestialGrid() {
+  const radius = 180;
+  return (
+    <group>
+      <mesh>
+        <sphereGeometry args={[radius, 24, 12]} />
+        <meshBasicMaterial color="#22d3ee" wireframe transparent opacity={0.05} />
+      </mesh>
+      
+      <mesh rotation={[Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[radius, radius + 0.5, 64]} />
+        <meshBasicMaterial color="#22d3ee" side={THREE.DoubleSide} transparent opacity={0.2} />
+      </mesh>
+
+      {[...Array(24)].map((_, i) => {
+        const angle = (i / 24) * Math.PI * 2;
+        const x = Math.cos(angle) * (radius + 2);
+        const z = Math.sin(angle) * (radius + 2);
+        if (i % 2 !== 0) return null;
+        return (
+          <Billboard key={`ra-${i}`} position={[x, 0, z]}>
+            <Text fontSize={4} color="#22d3ee" fillOpacity={0.5} font="https://fonts.gstatic.com/s/jetbrainsmono/v18/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwJNVs.woff">
+              {`${i}h`}
+            </Text>
+          </Billboard>
+        );
+      })}
+
+      {[...Array(17)].map((_, i) => {
+        const dec = -80 + i * 10;
+        if (dec === 0) return null;
+        const phi = (90 - dec) * (Math.PI / 180);
+        const y = Math.cos(phi) * (radius + 2);
+        const r = Math.sin(phi) * (radius + 2);
+        return (
+          <Billboard key={`dec-${i}`} position={[r, y, 0]}>
+            <Text fontSize={3} color="#22d3ee" fillOpacity={0.3} font="https://fonts.gstatic.com/s/jetbrainsmono/v18/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwJNVs.woff">
+              {`${dec > 0 ? '+' : ''}${dec}°`}
+            </Text>
+          </Billboard>
+        );
+      })}
+    </group>
+  );
 }
